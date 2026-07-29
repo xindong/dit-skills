@@ -80,8 +80,9 @@ npx skills add xindong/dit-skills --skill project-sess-summary
 适用场景：
 
 - 查询办公制度、VPN、账号、SSO、设备、会议室、工位、内网系统等内部知识
-- 查询当前用户自己的资产、会议室预定、工位、待办审批、OKR 等实时数据
+- 查询当前用户自己的资产、会议室预定、工位、待办审批、OKR、考勤、假期余额和请假记录等实时数据
 - 搜索、构建、确认并提交 OA / Flow 审批流程
+- 发起或撤销请假
 
 结构：
 
@@ -89,6 +90,7 @@ npx skills add xindong/dit-skills --skill project-sess-summary
 - 子 skill 文件：`references/cli-skill.md`
 - 子 skill 文件：`references/doc-skill.md`
 - 子 skill 文件：`references/flow-skill.md`
+- 子 skill 文件：`references/hr-skill.md`
 
 核心能力：
 
@@ -98,6 +100,7 @@ npx skills add xindong/dit-skills --skill project-sess-summary
 - `cli-skill`：说明 auth、自动刷新、静默补 token、通用命令使用和实时 OA 查询
 - `doc-skill`：说明 `xdoa doc query` / `xdoa doc view` 的文档检索工作流
 - `flow-skill`：说明 `xdoa flow` 的搜索、构造、确认、提交、验证工作流
+- `hr-skill`：说明考勤、假期余额、请假记录、身份缓存刷新，以及请假创建和撤销的安全操作边界
 
 安装：
 

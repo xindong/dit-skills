@@ -1,0 +1,4 @@
+interface:
+  display_name: "xdoa-skill"
+  short_description: "Use xdoa for office docs, OA lookups, flows, attendance, and leave"
+  default_prompt: "Use $xdoa-skill to install or upgrade xdoa when needed, answer office or IT questions from internal docs, perform live OA lookups, run flow submission workflows, and handle attendance or leave requests with the required confirmation."

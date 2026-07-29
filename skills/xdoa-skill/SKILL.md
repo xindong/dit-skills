@@ -1,117 +1,125 @@
 ---
 name: xdoa-skill
-description: Use for XDOA CLI setup, upgrade guidance, capability routing, and OA task execution planning. Trigger when users want to install or upgrade xdoa, understand what xdoa can do, decide which XDOA workflow to use, or handle company office and OA tasks through xdoa such as document lookup, personal OA lookups, and approval flows. Read the matching child reference file for CLI usage, doc workflows, or flow workflows before acting.
+version: 1.0.10
+updateTime: "2026-07-29"
+description: >-
+  用于 XDOA CLI 安装配置、升级指引、能力路由和 OA 任务执行规划。当用户想安装或升级 xdoa、了解 xdoa 能做什么、判断应使用哪类 XDOA 工作流，或通过 xdoa 处理公司办公与 OA 任务时触发，例如文档查询、个人 OA 信息查询和审批流程处理。执行前应根据任务类型读取匹配的子参考文件：CLI 用法、文档工作流或审批流程工作流
 ---
 
 # XDOA-skill
 
-Use this as the main entry skill for `xdoa`.
+将此文件作为 `xdoa` 的主入口技能。
 
-This main skill should stay lightweight. It is responsible for:
+主技能应保持轻量，只负责：
 
-- ensuring `xdoa` is installed
-- upgrading `xdoa` when `xdoa version` reports a newer release
-- explaining the main `xdoa` capability areas
-- deciding which child reference file to read next
+- 确认 `xdoa` 已安装
+- 当 `xdoa version` 提示有新版本时升级 `xdoa`
+- 说明 `xdoa` 的主要能力范围
+- 判断下一步应读取哪个子参考文件
 
-Do not keep all detailed workflows in this file. Read only the child reference file that matches the current task.
+不要把所有详细工作流都放在本文件中。只读取与当前任务匹配的子参考文件。
 
-## Step 0: Ensure `xdoa` is available
+## 步骤 0：确认 `xdoa` 可用
 
-Check first:
+先检查：
 
 ```bash
 xdoa version
 ```
 
-If `xdoa` is missing, install it before continuing.
+如果缺少 `xdoa`，先安装再继续。
 
-macOS / Linux:
+macOS / Linux：
 
 ```bash
 bash <(curl -fsSL https://oa-cdn.oss-cn-shanghai.aliyuncs.com/downloads/install.sh)
 ```
 
-Windows PowerShell:
+Windows PowerShell：
 
 ```powershell
 irm https://oa-cdn.oss-cn-shanghai.aliyuncs.com/downloads/install.ps1 | iex
 ```
 
-Fallback when the install script is unavailable:
+安装脚本不可用时使用备用方式：
 
 ```bash
 npm login --scope=@xindong --auth-type=legacy --registry=https://npm.pkg.github.com
 npm install -g @xindong/oa-cli
 ```
 
-Verify after install:
+安装后验证：
 
 ```bash
 xdoa version
 ```
 
-## Step 1: Upgrade when a newer version is available
+## 步骤 1：发现新版本时升级
 
-If `xdoa version` reports that a newer version exists, do not continue on the old version by default. Re-run the install script to upgrade:
+如果 `xdoa version` 提示存在新版本，默认不要继续使用旧版本。重新运行安装脚本完成升级：
 
-macOS / Linux:
+macOS / Linux：
 
 ```bash
 bash <(curl -fsSL https://oa-cdn.oss-cn-shanghai.aliyuncs.com/downloads/install.sh)
 ```
 
-Windows PowerShell:
+Windows PowerShell：
 
 ```powershell
 irm https://oa-cdn.oss-cn-shanghai.aliyuncs.com/downloads/install.ps1 | iex
 ```
 
-Then verify again:
+然后再次验证：
 
 ```bash
 xdoa version
 ```
 
-## Main capability areas
+## 主要能力范围
 
-The main `xdoa` capability groups are:
+`xdoa` 的主要能力分组包括：
 
 - `auth`
-  - login, status, me, logout
+  - 登录、状态查看、当前用户信息、退出登录
 - `doc`
-  - search and read internal office and IT documents
+  - 搜索和阅读内部办公与 IT 文档
 - `flow`
-  - search flows, inspect forms, build payloads, submit approvals, inspect todo or submit state
+  - 搜索流程、查看表单、构造提交参数、提交审批、查看待办或提交状态
 - `reserve`
-  - personal bookings, room search, room booking operations
+  - 个人预订、会议室搜索、会议室预订操作
 - `asset`
-  - personal asset list and asset detail
+  - 个人资产列表和资产详情
 - `space`
-  - seat lookup, floor maps, seat history
+  - 工位查询、楼层地图、工位历史
 - `okr`
-  - OKR-related GET queries
+  - OKR 相关 GET 查询
+- `hr`
+  - 考勤、假期余额、请假记录与请假操作
 
-## Child reference routing
+## 子参考文件路由
 
-Read only the matching child reference file:
+只读取匹配的子参考文件：
 
-- For general CLI usage, auth behavior, command style, and common OA query patterns:
-  - read `references/cli-skill.md`
-- For internal office and IT document retrieval through `xdoa doc`:
-  - read `references/doc-skill.md`
-- For approval flow search, form inspection, payload building, submit, and verification:
-  - read `references/flow-skill.md`
+- 通用 CLI 用法、认证行为、命令风格和常见 OA 查询模式：
+  - 读取 `references/cli-skill.md`
+- 通过 `xdoa doc` 检索内部办公与 IT 文档：
+  - 读取 `references/doc-skill.md`
+- 审批流程搜索、表单查看、参数构造、提交和验证：
+  - 读取 `references/flow-skill.md`
+- 人事查询、考勤、假期余额、请假记录或请假操作：
+  - 读取 `references/hr-skill.md`
 
-## Routing rules
+## 路由规则
 
-- If the user asks how to install, upgrade, or validate `xdoa`, stay in this file unless detailed command usage is also needed
-- If the user asks about auth behavior, common command usage, meeting rooms, assets, seats, OKR, or personal OA state, read `references/cli-skill.md`
-- If the user asks for office policy, VPN, IT support, SSO, devices, permissions, onboarding/offboarding, or other internal documentation, read `references/doc-skill.md`
-- If the user asks to find, fill, test-submit, submit, or verify an approval flow, read `references/flow-skill.md`
+- 如果用户询问如何安装、升级或验证 `xdoa`，默认停留在本文件，除非还需要详细命令用法
+- 如果用户询问认证行为、常见命令用法、会议室、资产、工位、OKR 或个人 OA 状态，读取 `references/cli-skill.md`
+- 如果用户询问办公制度、VPN、IT 支持、SSO、设备、权限、入职离职或其他内部文档，读取 `references/doc-skill.md`
+- 如果用户要求查找、填写、测试提交、正式提交或验证审批流程，读取 `references/flow-skill.md`
+- 如果用户询问考勤、假期余额、请假记录或要求发起、撤销请假，读取 `references/hr-skill.md`
 
-## Response style
+## 回复风格
 
-- Prefer concise operational guidance
-- Prefer direct execution over abstract explanation when the user wants an action
-- Load only the minimum child reference needed for the task
+- 优先给出简洁、可执行的操作指引
+- 当用户需要执行动作时，优先直接执行，而不是抽象解释
+- 只加载当前任务所需的最小子参考文件
