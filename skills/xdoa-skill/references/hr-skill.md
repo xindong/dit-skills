@@ -5,8 +5,10 @@ Use this reference for `xdoa hr`: attendance, leave balances and history, or lea
 ## Execution and authorization rules
 
 - Queries are read-only and can be run directly when the user asks for them.
-- `hr leave apply`, `hr leave create`, and `hr leave withdraw` change OA data. Do not run them until the user has explicitly confirmed the exact leave type, time range, reason, or record ID.
-- Before applying for or withdrawing leave, show the interpreted parameters and ask for confirmation unless the user has already expressly authorized the exact operation.
+- `hr leave apply` and `hr leave create` change OA data. Do not run either command until the user has explicitly confirmed all of the following together: the exact leave type, the complete time range, and the reason (including an explicitly empty reason if the CLI permits it).
+- `hr leave withdraw` also changes OA data. Do not run it until the user has explicitly confirmed the exact leave record ID.
+- Immediately before applying, creating, or withdrawing leave, always show one complete human-readable summary of every parameter that will be sent and ask the user to confirm the whole summary.
+- A general request, a confirmation of only some fields, or silence about an inferred/defaulted value does not count as authorization. Do not infer or silently fill any unconfirmed state-changing parameter.
 - Do not add `--force` unless the user has clearly instructed an immediate submission or withdrawal without the CLI confirmation prompt.
 - Prefer `--json` when values will be filtered, compared, or reused in a follow-up action.
 
