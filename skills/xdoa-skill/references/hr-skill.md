@@ -13,6 +13,14 @@ Use this reference for `xdoa hr`: attendance, leave balances and history, or lea
 ## Authentication and environment
 
 - Follow `references/cli-skill.md` for normal automatic authentication and recovery.
+- HR uses the `home` authentication client, not an `hr` client. When an HR command requires login, run:
+
+```bash
+xdoa auth status home
+xdoa auth login home
+```
+
+- Never use `xdoa auth login hr`.
 - `xdoa hr` uses the default production environment. Use `--env test` only when the user explicitly requests the test environment.
 
 ## Read-only queries

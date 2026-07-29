@@ -12,7 +12,7 @@ Use this reference when the task is about general `xdoa` usage, auth behavior, o
 
 - If a valid token already exists for the target sub-system, the business command uses it directly
 - If the access token is expired, the CLI usually refreshes it automatically with the stored `refresh_token`
-- If there is no local token for `flow`, `reserve`, `asset`, `space`, `okr`, or `hr`, the CLI may try to silently obtain one through the browser
+- If there is no local token for `flow`, `reserve`, `asset`, `space`, `okr`, or `home` (used by HR), the CLI may try to silently obtain one through the browser
 - Only when silent auth fails, the refresh token is also expired, or the command still returns unauthorized should you ask the user to log in again
 
 ## Manual auth recovery
@@ -42,8 +42,10 @@ xdoa auth login reserve
 xdoa auth login asset
 xdoa auth login space
 xdoa auth login okr
-xdoa auth login hr
+xdoa auth login home
 ```
+
+HR commands use the `home` client credentials. Do not use `xdoa auth login hr`; when HR authentication fails, inspect `xdoa auth status home` and recover with `xdoa auth login home`.
 
 4. rerun the original business command
 5. only if repeated auth recovery still fails:

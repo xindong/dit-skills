@@ -1,6 +1,6 @@
 ---
 name: xdoa-skill
-version: 1.0.8
+version: 1.0.9
 updateTime: "2026-07-29"
 description: >-
   用于 XDOA CLI 安装配置、升级指引、能力路由和 OA 任务执行规划。当用户想安装或升级 xdoa、了解 xdoa 能做什么、判断应使用哪类 XDOA 工作流，或通过 xdoa 处理公司办公与 OA 任务时触发，例如文档查询、个人 OA 信息查询和审批流程处理。执行前应根据任务类型读取匹配的子参考文件：CLI 用法、文档工作流或审批流程工作流
